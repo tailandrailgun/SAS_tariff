@@ -1,0 +1,907 @@
+                             Sample Data Contents                            1
+                                       09:22 Wednesday, December 2, 2026
+
+                            The CONTENTS Procedure
+
+    Data Set Name        PROJECT2.NUNNTREFLER    Observations          100
+    Member Type          DATA                    Variables             24
+    Engine               PARQUET                 Indexes               0
+    Created              12/02/2026 09:22:08     Deleted Observations  0
+    Last Modified        12/02/2026 09:22:08     Compressed            NO
+    Protection                                   Sorted                NO
+    Data Set Type
+    Label
+    Encoding             utf-8  Unicode (UTF-8)
+
+
+                       Engine/Host Dependent Information
+
+                  Filename           ././nunntrefler.parquet
+                  Release Created    1.5.132
+                  Host Created       LINUX
+                  Inode Number       5472748
+                  Access Permission  rw-r--r--
+                  File Size (bytes)  22339
+
+
+                 Alphabetic List of Variables and Attributes
+
+                    #    Variable              Type    Len
+
+                    4    avg_tar               Num       8
+                   22    diffa                 Num       8
+                    9    dum80_83              Num       8
+                   10    dum85_87              Num       8
+                   11    e_africa              Num       8
+                   12    e_asia                Num       8
+                   13    e_europe              Num       8
+                    3    growth                Num       8
+                    8    human_cap             Num       8
+                    2    industry              Char      6
+                    6    init                  Num       8
+                    5    init_tar              Num       8
+                    7    inv                   Num       8
+                   14    lat_america           Num       8
+                   20    ln_init_q_skilla      Num       8
+                   21    ln_init_q_unskilla    Num       8
+                   15    n_afr_me              Num       8
+                   16    s_c_africa            Num       8
+                   17    s_e_asia              Num       8
+                   18    s_w_asia              Num       8
+                   24    tnoskilla             Num       8
+                   23    tskilla               Num       8
+                    1    wbcode                Char      3
+                   19    w_africa              Num       8
+
+                             Sample Data Contents                            2
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read        25
+                    Number of Observations Used        25
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                   6   0.00473  0.00078768      7.69    0.0003
+     Error                  18   0.00184  0.00010243                    
+     Corrected Total        24   0.00657                                
+
+          Root MSE             0.01012    R-Square            0.7194
+          Dependent Mean       0.02324    Adj R-Sq            0.6258
+          Coeff Var           43.55431
+
+                             Parameter Estimates                       
+
+      Variable         DF  Estimate  Standard Error   t Value  Pr > |t|
+      ---------  --------  --------  --------------  --------  --------
+      Intercept         1  -0.10025         0.05026     -1.99    0.0615
+      avg_tar           1   0.00301         0.00163      1.85    0.0811
+      init              1   0.01110         0.00644      1.72    0.1019
+      inv               1   0.00945         0.00636      1.48    0.1549
+      human_cap         1   0.00360         0.00277      1.30    0.2107
+      dum80_83          1   0.02422         0.00679      3.57    0.0022
+      dum85_87          1   0.02881         0.00883      3.26    0.0043
+
+                             Sample Data Contents                            3
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read        25
+                    Number of Observations Used        25
+
+                            Analysis of Variance                         
+
+                                 Sum of       Mean
+    Source                 DF     Squares      Square   F Value    Pr > F
+    ---------------  --------  ----------  ----------  --------  --------
+    Model                  14     0.00599  0.00042791      7.39    0.0016
+    Error                  10  0.00057897  0.00005790                    
+    Corrected Total        24     0.00657                                
+
+          Root MSE             0.00761    R-Square            0.9119
+          Dependent Mean       0.02324    Adj R-Sq            0.7885
+          Coeff Var           32.74560
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                        
+
+     Variable           DF  Estimate  Standard Error   t Value  Pr > |t|
+     -----------  --------  --------  --------------  --------  --------
+     Intercept           1  -0.18628         0.05827     -3.20    0.0095
+     avg_tar             1   0.00731         0.00233      3.13    0.0106
+     init                1   0.02178         0.00704      3.09    0.0114
+     inv                 1   0.00560         0.00739      0.76    0.4655
+     human_cap           1  -0.00361         0.00368     -0.98    0.3493
+     dum80_83            B  -0.01000         0.01210     -0.83    0.4277
+     dum85_87            1   0.07067         0.02136      3.31    0.0079
+     e_africa            B   0.03203         0.01141      2.81    0.0186
+     e_asia              1  -0.00942         0.00898     -1.05    0.3190
+     e_europe            B   0.03495         0.01522      2.30    0.0445
+     lat_america         1  -0.04040         0.02302     -1.75    0.1098
+     n_afr_me            B   0.02153         0.01327      1.62    0.1357
+     s_c_africa          B   0.01424         0.01329      1.07    0.3092
+     s_e_asia            B   0.04400         0.01376      3.20    0.0095
+     s_w_asia            B   0.04115         0.01596      2.58    0.0275
+     w_africa            0         0               .         .         .
+
+                             Sample Data Contents                            4
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+
+                             Descriptive Statistics                             
+
+Variable                  Sum      Mean  Uncorrected SS  Variance  Std Deviation
+------------------  ---------  --------  --------------  --------  -------------
+diff                 -8.16722  -0.32669        32.10586   1.22657        1.10751
+avg_tar             -54.90947  -2.19638       208.49648   3.66227        1.91371
+ln_init_q_skilla    551.80456  22.07218     12362.44254   7.62133        2.76067
+ln_init_q_unskilla  582.56534  23.30261     13639.81183   2.68820        1.63957
+init                214.94219   8.59769      1873.53153   1.06357        1.03130
+inv                  72.77790   2.91112       221.98805   0.42180        0.64946
+human_cap           -55.25794  -2.21032       164.03376   1.74567        1.32124
+dum80_83             12.00000   0.48000        12.00000   0.26000        0.50990
+dum85_87              3.00000   0.12000         3.00000   0.11000        0.33166
+e_africa              3.00000   0.12000         3.00000   0.11000        0.33166
+e_asia                2.00000   0.08000         2.00000   0.07667        0.27689
+e_europe              1.00000   0.04000         1.00000   0.04000        0.20000
+lat_america           2.00000   0.08000         2.00000   0.07667        0.27689
+n_afr_me              2.00000   0.08000         2.00000   0.07667        0.27689
+s_c_africa            1.00000   0.04000         1.00000   0.04000        0.20000
+s_e_asia              2.00000   0.08000         2.00000   0.07667        0.27689
+s_w_asia              2.00000   0.08000         2.00000   0.07667        0.27689
+w_africa              1.00000   0.04000         1.00000   0.04000        0.20000
+growth                0.58092   0.02324         0.02007   0.00027        0.01655
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read        25
+                    Number of Observations Used        25
+
+                            Analysis of Variance                         
+
+                                 Sum of       Mean
+    Source                 DF     Squares      Square   F Value    Pr > F
+    ---------------  --------  ----------  ----------  --------  --------
+    Model                  17     0.00624  0.00036726      7.88    0.0050
+    Error                   7  0.00032636  0.00004662                    
+    Corrected Total        24     0.00657                                
+
+          Root MSE             0.00683    R-Square            0.9503
+          Dependent Mean       0.02324    Adj R-Sq            0.8297
+          Coeff Var           29.38497
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                            
+
+  Variable                  DF  Estimate  Standard Error   t Value  Pr > |t|
+  ------------------  --------  --------  --------------  --------  --------
+  Intercept                  1  -0.09486         0.13164     -0.72    0.4945
+  diff                       1  -0.00161         0.00271     -0.60    0.5705
+  avg_tar                    1   0.00876         0.00259      3.39    0.0117
+  ln_init_q_skilla           1   0.00673         0.00346      1.94    0.0930
+  ln_init_q_unskilla         1  -0.00730         0.00428     -1.70    0.1322
+  init                       1   0.01154         0.01200      0.96    0.3681
+  inv                        1   0.01261         0.00760      1.66    0.1409
+  human_cap                  1  -0.00448         0.00445     -1.01    0.3482
+  dum80_83                   B  -0.02360         0.01464     -1.61    0.1510
+  dum85_87                   1   0.08736         0.02577      3.39    0.0116
+  e_africa                   B   0.04760         0.01237      3.85    0.0063
+  e_asia                     1  -0.01443         0.01171     -1.23    0.2576
+  e_europe                   B   0.04425         0.01450      3.05    0.0185
+  lat_america                1  -0.05301         0.03145     -1.69    0.1357
+  n_afr_me                   B   0.02884         0.01299      2.22    0.0618
+  s_c_africa                 B   0.03552         0.01519      2.34    0.0520
+  s_e_asia                   B   0.04569         0.01386      3.30    0.0132
+  s_w_asia                   B   0.04736         0.01751      2.70    0.0304
+  w_africa                   0         0               .         .         .
+
+                             Sample Data Contents                            5
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read        25
+                    Number of Observations Used        25
+
+                            Analysis of Variance                         
+
+                                 Sum of       Mean
+    Source                 DF     Squares      Square   F Value    Pr > F
+    ---------------  --------  ----------  ----------  --------  --------
+    Model                  17     0.00609  0.00035820      5.22    0.0167
+    Error                   7  0.00048037  0.00006862                    
+    Corrected Total        24     0.00657                                
+
+          Root MSE             0.00828    R-Square            0.9269
+          Dependent Mean       0.02324    Adj R-Sq            0.7493
+          Coeff Var           35.65029
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                             
+
+Variable                  DF     Estimate  Standard Error   t Value  Pr > |t|
+------------------  --------  -----------  --------------  --------  --------
+Intercept                  1     -0.12649         0.15915     -0.79    0.4528
+init_tarhigh               1  -0.00079733         0.00359     -0.22    0.8308
+init_tarlow                1      0.00697         0.00303      2.30    0.0546
+ln_init_q_skilla           1      0.00604         0.00425      1.42    0.1977
+ln_init_q_unskilla         1     -0.00671         0.00528     -1.27    0.2442
+init                       1      0.01556         0.01432      1.09    0.3133
+inv                        1      0.00933         0.00900      1.04    0.3344
+human_cap                  1     -0.00533         0.00538     -0.99    0.3547
+dum80_83                   B     -0.01984         0.01775     -1.12    0.3005
+dum85_87                   1      0.05911         0.02548      2.32    0.0534
+e_africa                   B      0.05087         0.01548      3.29    0.0134
+e_asia                     1     -0.00543         0.01305     -0.42    0.6897
+e_europe                   B      0.04651         0.01791      2.60    0.0356
+lat_america                1     -0.02325         0.03268     -0.71    0.4999
+n_afr_me                   B      0.03057         0.01588      1.93    0.0955
+s_c_africa                 B      0.03455         0.01875      1.84    0.1080
+s_e_asia                   B      0.05177         0.01714      3.02    0.0194
+s_w_asia                   B      0.05506         0.02084      2.64    0.0333
+w_africa                   0            0               .         .         .
+
+                             Sample Data Contents                            6
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+
+                             Descriptive Statistics                              
+
+Variable                   Sum      Mean  Uncorrected SS  Variance  Std Deviation
+------------------  ----------  --------  --------------  --------  -------------
+diff                 -32.66887  -0.32669       128.42343   1.18940        1.09060
+ln_init_q_skilla    2207.21822  22.07218     49449.77015   7.39038        2.71852
+ln_init_q_unskilla  2330.26136  23.30261     54559.24732   2.60674        1.61454
+init                 859.76877   8.59769      7494.12613   1.03134        1.01555
+avg_tar             -219.63788  -2.19638       833.98591   3.55129        1.88449
+inv                  291.11160   2.91112       887.95218   0.40902        0.63954
+human_cap           -221.03174  -2.21032       656.13504   1.69278        1.30107
+dum80_83              48.00000   0.48000        48.00000   0.25212        0.50212
+dum85_87              12.00000   0.12000        12.00000   0.10667        0.32660
+e_africa              12.00000   0.12000        12.00000   0.10667        0.32660
+e_asia                 8.00000   0.08000         8.00000   0.07434        0.27266
+e_europe               4.00000   0.04000         4.00000   0.03879        0.19695
+lat_america            8.00000   0.08000         8.00000   0.07434        0.27266
+n_afr_me               8.00000   0.08000         8.00000   0.07434        0.27266
+s_c_africa             4.00000   0.04000         4.00000   0.03879        0.19695
+s_e_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+s_w_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+w_africa               4.00000   0.04000         4.00000   0.03879        0.19695
+growth                 2.32367   0.02324         0.08027   0.00027        0.01629
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read       100
+                    Number of Observations Used       100
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                  17   0.02497     0.00147     92.28    <.0001
+     Error                  82   0.00131  0.00001592                    
+     Corrected Total        99   0.02628                                
+
+          Root MSE             0.00399    R-Square            0.9503
+          Dependent Mean       0.02324    Adj R-Sq            0.9400
+          Coeff Var           17.17107
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                            
+
+  Variable                  DF  Estimate  Standard Error   t Value  Pr > |t|
+  ------------------  --------  --------  --------------  --------  --------
+  Intercept                  1  -0.09486         0.03846     -2.47    0.0157
+  diff                       1  -0.00161      0.00079195     -2.04    0.0449
+  ln_init_q_skilla           1   0.00673         0.00101      6.65    <.0001
+  ln_init_q_unskilla         1  -0.00730         0.00125     -5.83    <.0001
+  init                       1   0.01154         0.00351      3.29    0.0015
+  avg_tar                    1   0.00876      0.00075576     11.59    <.0001
+  inv                        1   0.01261         0.00222      5.68    <.0001
+  human_cap                  1  -0.00448         0.00130     -3.44    0.0009
+  dum80_83                   B  -0.02360         0.00428     -5.52    <.0001
+  dum85_87                   1   0.08736         0.00753     11.60    <.0001
+  e_africa                   B   0.04760         0.00362     13.17    <.0001
+  e_asia                     1  -0.01443         0.00342     -4.22    <.0001
+  e_europe                   B   0.04425         0.00424     10.45    <.0001
+  lat_america                1  -0.05301         0.00919     -5.77    <.0001
+  n_afr_me                   B   0.02884         0.00379      7.60    <.0001
+  s_c_africa                 B   0.03552         0.00444      8.00    <.0001
+  s_e_asia                   B   0.04569         0.00405     11.28    <.0001
+  s_w_asia                   B   0.04736         0.00512      9.26    <.0001
+  w_africa                   0         0               .         .         .
+
+                             Sample Data Contents                            7
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+
+                             Descriptive Statistics                              
+
+Variable                   Sum      Mean  Uncorrected SS  Variance  Std Deviation
+------------------  ----------  --------  --------------  --------  -------------
+init_tarhigh        -291.36705  -2.91367      1164.35101   3.18589        1.78491
+init_tarlow         -258.69817  -2.58698      1079.55614   4.14453        2.03581
+ln_init_q_skilla    2207.21822  22.07218     49449.77015   7.39038        2.71852
+ln_init_q_unskilla  2330.26136  23.30261     54559.24732   2.60674        1.61454
+init                 859.76877   8.59769      7494.12613   1.03134        1.01555
+avg_tar             -219.63788  -2.19638       833.98591   3.55129        1.88449
+inv                  291.11160   2.91112       887.95218   0.40902        0.63954
+human_cap           -221.03174  -2.21032       656.13504   1.69278        1.30107
+dum80_83              48.00000   0.48000        48.00000   0.25212        0.50212
+dum85_87              12.00000   0.12000        12.00000   0.10667        0.32660
+e_africa              12.00000   0.12000        12.00000   0.10667        0.32660
+e_asia                 8.00000   0.08000         8.00000   0.07434        0.27266
+e_europe               4.00000   0.04000         4.00000   0.03879        0.19695
+lat_america            8.00000   0.08000         8.00000   0.07434        0.27266
+n_afr_me               8.00000   0.08000         8.00000   0.07434        0.27266
+s_c_africa             4.00000   0.04000         4.00000   0.03879        0.19695
+s_e_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+s_w_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+w_africa               4.00000   0.04000         4.00000   0.03879        0.19695
+growth                 2.32367   0.02324         0.08027   0.00027        0.01629
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read       100
+                    Number of Observations Used       100
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                  18   0.02523     0.00140    108.55    <.0001
+     Error                  81   0.00105  0.00001291                    
+     Corrected Total        99   0.02628                                
+
+          Root MSE             0.00359    R-Square            0.9602
+          Dependent Mean       0.02324    Adj R-Sq            0.9513
+          Coeff Var           15.46562
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                            
+
+  Variable                  DF  Estimate  Standard Error   t Value  Pr > |t|
+  ------------------  --------  --------  --------------  --------  --------
+  Intercept                  1  -0.10048         0.03466     -2.90    0.0048
+  init_tarhigh               1  -0.00375      0.00085812     -4.37    <.0001
+  init_tarlow                1  -0.00451         0.00154     -2.93    0.0045
+  ln_init_q_skilla           1   0.00612      0.00092136      6.64    <.0001
+  ln_init_q_unskilla         1  -0.00640         0.00115     -5.59    <.0001
+  init                       1   0.01054         0.00317      3.33    0.0013
+  avg_tar                    1   0.01816         0.00221      8.23    <.0001
+  inv                        1   0.01501         0.00207      7.25    <.0001
+  human_cap                  1  -0.00450         0.00117     -3.84    0.0002
+  dum80_83                   B  -0.02242         0.00386     -5.80    <.0001
+  dum85_87                   1   0.10534         0.00788     13.37    <.0001
+  e_africa                   B   0.04116         0.00356     11.56    <.0001
+  e_asia                     1  -0.02072         0.00339     -6.12    <.0001
+  e_europe                   B   0.03900         0.00399      9.77    <.0001
+  lat_america                1  -0.06868         0.00898     -7.65    <.0001
+  n_afr_me                   B   0.02549         0.00350      7.29    <.0001
+  s_c_africa                 B   0.03183         0.00408      7.80    <.0001
+  s_e_asia                   B   0.03705         0.00413      8.98    <.0001
+  s_w_asia                   B   0.04053         0.00485      8.35    <.0001
+  w_africa                   0         0               .         .         .
+
+                             Sample Data Contents                            8
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+
+                             Descriptive Statistics                              
+
+Variable                   Sum      Mean  Uncorrected SS  Variance  Std Deviation
+------------------  ----------  --------  --------------  --------  -------------
+diff                 -32.66887  -0.32669       128.42343   1.18940        1.09060
+init_tar            -275.03261  -2.75033      1203.83829   4.51928        2.12586
+ln_init_q_skilla    2207.21822  22.07218     49449.77015   7.39038        2.71852
+ln_init_q_unskilla  2330.26136  23.30261     54559.24732   2.60674        1.61454
+init                 859.76877   8.59769      7494.12613   1.03134        1.01555
+avg_tar             -219.63788  -2.19638       833.98591   3.55129        1.88449
+inv                  291.11160   2.91112       887.95218   0.40902        0.63954
+human_cap           -221.03174  -2.21032       656.13504   1.69278        1.30107
+dum80_83              48.00000   0.48000        48.00000   0.25212        0.50212
+dum85_87              12.00000   0.12000        12.00000   0.10667        0.32660
+e_africa              12.00000   0.12000        12.00000   0.10667        0.32660
+e_asia                 8.00000   0.08000         8.00000   0.07434        0.27266
+e_europe               4.00000   0.04000         4.00000   0.03879        0.19695
+lat_america            8.00000   0.08000         8.00000   0.07434        0.27266
+n_afr_me               8.00000   0.08000         8.00000   0.07434        0.27266
+s_c_africa             4.00000   0.04000         4.00000   0.03879        0.19695
+s_e_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+s_w_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+w_africa               4.00000   0.04000         4.00000   0.03879        0.19695
+growth                 2.32367   0.02324         0.08027   0.00027        0.01629
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read       100
+                    Number of Observations Used       100
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                  18   0.02498     0.00139     86.67    <.0001
+     Error                  81   0.00130  0.00001601                    
+     Corrected Total        99   0.02628                                
+
+          Root MSE             0.00400    R-Square            0.9506
+          Dependent Mean       0.02324    Adj R-Sq            0.9397
+          Coeff Var           17.22126
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                             
+
+Variable                  DF     Estimate  Standard Error   t Value  Pr > |t|
+------------------  --------  -----------  --------------  --------  --------
+Intercept                  1     -0.09504         0.03858     -2.46    0.0159
+diff                       1     -0.00155      0.00079922     -1.94    0.0561
+init_tar                   1  -0.00026658      0.00036871     -0.72    0.4718
+ln_init_q_skilla           1      0.00671         0.00101      6.61    <.0001
+ln_init_q_unskilla         1     -0.00727         0.00126     -5.79    <.0001
+init                       1      0.01151         0.00352      3.27    0.0016
+avg_tar                    1      0.00906      0.00086639     10.46    <.0001
+inv                        1      0.01269         0.00223      5.69    <.0001
+human_cap                  1     -0.00448         0.00131     -3.43    0.0009
+dum80_83                   B     -0.02357         0.00429     -5.49    <.0001
+dum85_87                   1      0.08794         0.00759     11.58    <.0001
+e_africa                   B      0.04740         0.00364     13.03    <.0001
+e_asia                     1     -0.01463         0.00344     -4.25    <.0001
+e_europe                   B      0.04408         0.00425     10.36    <.0001
+lat_america                1     -0.05352         0.00924     -5.79    <.0001
+n_afr_me                   B      0.02873         0.00381      7.54    <.0001
+s_c_africa                 B      0.03540         0.00445      7.95    <.0001
+s_e_asia                   B      0.04541         0.00408     11.13    <.0001
+s_w_asia                   B      0.04714         0.00514      9.17    <.0001
+w_africa                   0            0               .         .         .
+
+                             Sample Data Contents                            9
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+
+                             Descriptive Statistics                              
+
+Variable                   Sum      Mean  Uncorrected SS  Variance  Std Deviation
+------------------  ----------  --------  --------------  --------  -------------
+diff                 -32.66887  -0.32669       128.42343   1.18940        1.09060
+init_tar            -275.03261  -2.75033      1203.83829   4.51928        2.12586
+int                 -101.00127  -1.01001       211.98422   1.11082        1.05396
+ln_init_q_skilla    2207.21822  22.07218     49449.77015   7.39038        2.71852
+ln_init_q_unskilla  2330.26136  23.30261     54559.24732   2.60674        1.61454
+init                 859.76877   8.59769      7494.12613   1.03134        1.01555
+avg_tar             -219.63788  -2.19638       833.98591   3.55129        1.88449
+inv                  291.11160   2.91112       887.95218   0.40902        0.63954
+human_cap           -221.03174  -2.21032       656.13504   1.69278        1.30107
+dum80_83              48.00000   0.48000        48.00000   0.25212        0.50212
+dum85_87              12.00000   0.12000        12.00000   0.10667        0.32660
+e_africa              12.00000   0.12000        12.00000   0.10667        0.32660
+e_asia                 8.00000   0.08000         8.00000   0.07434        0.27266
+e_europe               4.00000   0.04000         4.00000   0.03879        0.19695
+lat_america            8.00000   0.08000         8.00000   0.07434        0.27266
+n_afr_me               8.00000   0.08000         8.00000   0.07434        0.27266
+s_c_africa             4.00000   0.04000         4.00000   0.03879        0.19695
+s_e_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+s_w_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+w_africa               4.00000   0.04000         4.00000   0.03879        0.19695
+growth                 2.32367   0.02324         0.08027   0.00027        0.01629
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read       100
+                    Number of Observations Used       100
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                  19   0.02498     0.00131     81.12    <.0001
+     Error                  80   0.00130  0.00001621                    
+     Corrected Total        99   0.02628                                
+
+          Root MSE             0.00403    R-Square            0.9507
+          Dependent Mean       0.02324    Adj R-Sq            0.9389
+          Coeff Var           17.32599
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                             
+
+Variable                  DF     Estimate  Standard Error   t Value  Pr > |t|
+------------------  --------  -----------  --------------  --------  --------
+Intercept                  1     -0.09501         0.03881     -2.45    0.0166
+diff                       1     -0.00155      0.00080495     -1.93    0.0570
+init_tar                   1  -0.00031246      0.00047570     -0.66    0.5132
+int                        1   0.00009317      0.00060470      0.15    0.8779
+ln_init_q_skilla           1      0.00671         0.00102      6.57    <.0001
+ln_init_q_unskilla         1     -0.00727         0.00126     -5.75    <.0001
+init                       1      0.01151         0.00354      3.25    0.0017
+avg_tar                    1      0.00908      0.00087762     10.34    <.0001
+inv                        1      0.01270         0.00224      5.66    <.0001
+human_cap                  1     -0.00448         0.00131     -3.41    0.0010
+dum80_83                   B     -0.02357         0.00432     -5.46    <.0001
+dum85_87                   1      0.08797         0.00764     11.51    <.0001
+e_africa                   B      0.04739         0.00366     12.95    <.0001
+e_asia                     1     -0.01464         0.00346     -4.23    <.0001
+e_europe                   B      0.04407         0.00428     10.30    <.0001
+lat_america                1     -0.05354         0.00930     -5.76    <.0001
+n_afr_me                   B      0.02872         0.00383      7.50    <.0001
+s_c_africa                 B      0.03539         0.00448      7.90    <.0001
+s_e_asia                   B      0.04540         0.00411     11.06    <.0001
+s_w_asia                   B      0.04712         0.00517      9.11    <.0001
+w_africa                   0            0               .         .         .
+
+                             Sample Data Contents                           10
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+
+                             Descriptive Statistics                              
+
+Variable                   Sum      Mean  Uncorrected SS  Variance  Std Deviation
+------------------  ----------  --------  --------------  --------  -------------
+init_tarhigh        -291.36705  -2.91367      1164.35101   3.18589        1.78491
+init_tarlow         -258.69817  -2.58698      1079.55614   4.14453        2.03581
+init_tar            -275.03261  -2.75033      1203.83829   4.51928        2.12586
+ln_init_q_skilla    2207.21822  22.07218     49449.77015   7.39038        2.71852
+ln_init_q_unskilla  2330.26136  23.30261     54559.24732   2.60674        1.61454
+init                 859.76877   8.59769      7494.12613   1.03134        1.01555
+avg_tar             -219.63788  -2.19638       833.98591   3.55129        1.88449
+inv                  291.11160   2.91112       887.95218   0.40902        0.63954
+human_cap           -221.03174  -2.21032       656.13504   1.69278        1.30107
+dum80_83              48.00000   0.48000        48.00000   0.25212        0.50212
+dum85_87              12.00000   0.12000        12.00000   0.10667        0.32660
+e_africa              12.00000   0.12000        12.00000   0.10667        0.32660
+e_asia                 8.00000   0.08000         8.00000   0.07434        0.27266
+e_europe               4.00000   0.04000         4.00000   0.03879        0.19695
+lat_america            8.00000   0.08000         8.00000   0.07434        0.27266
+n_afr_me               8.00000   0.08000         8.00000   0.07434        0.27266
+s_c_africa             4.00000   0.04000         4.00000   0.03879        0.19695
+s_e_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+s_w_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+w_africa               4.00000   0.04000         4.00000   0.03879        0.19695
+growth                 2.32367   0.02324         0.08027   0.00027        0.01629
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read       100
+                    Number of Observations Used       100
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                  19   0.02523     0.00133    101.56    <.0001
+     Error                  80   0.00105  0.00001308                    
+     Corrected Total        99   0.02628                                
+
+          Root MSE             0.00362    R-Square            0.9602
+          Dependent Mean       0.02324    Adj R-Sq            0.9507
+          Coeff Var           15.56198
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                             
+
+Variable                  DF     Estimate  Standard Error   t Value  Pr > |t|
+------------------  --------  -----------  --------------  --------  --------
+Intercept                  1     -0.10048         0.03488     -2.88    0.0051
+init_tarhigh               1     -0.00375      0.00087992     -4.26    <.0001
+init_tarlow                1     -0.00451         0.00156     -2.89    0.0050
+init_tar                   1  1.04974E-17      0.00033869      0.00    1.0000
+ln_init_q_skilla           1      0.00612      0.00092710      6.60    <.0001
+ln_init_q_unskilla         1     -0.00640         0.00115     -5.55    <.0001
+init                       1      0.01054         0.00319      3.31    0.0014
+avg_tar                    1      0.01816         0.00222      8.18    <.0001
+inv                        1      0.01501         0.00208      7.21    <.0001
+human_cap                  1     -0.00450         0.00118     -3.82    0.0003
+dum80_83                   B     -0.02242         0.00389     -5.77    <.0001
+dum85_87                   1      0.10534         0.00793     13.29    <.0001
+e_africa                   B      0.04116         0.00358     11.49    <.0001
+e_asia                     1     -0.02072         0.00341     -6.08    <.0001
+e_europe                   B      0.03900         0.00402      9.71    <.0001
+lat_america                1     -0.06868         0.00904     -7.60    <.0001
+n_afr_me                   B      0.02549         0.00352      7.24    <.0001
+s_c_africa                 B      0.03183         0.00411      7.75    <.0001
+s_e_asia                   B      0.03705         0.00415      8.93    <.0001
+s_w_asia                   B      0.04053         0.00488      8.30    <.0001
+w_africa                   0            0               .         .         .
+
+                             Sample Data Contents                           11
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read       100
+                    Number of Observations Used       100
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                  20   0.02523     0.00126     95.28    <.0001
+     Error                  79   0.00105  0.00001324                    
+     Corrected Total        99   0.02628                                
+
+          Root MSE             0.00364    R-Square            0.9602
+          Dependent Mean       0.02324    Adj R-Sq            0.9501
+          Coeff Var           15.66010
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                             
+
+Variable                  DF     Estimate  Standard Error   t Value  Pr > |t|
+------------------  --------  -----------  --------------  --------  --------
+Intercept                  1     -0.10047         0.03510     -2.86    0.0054
+init_tarhigh               1     -0.00375      0.00088563     -4.24    <.0001
+init_tarlow                1     -0.00451         0.00157     -2.87    0.0053
+init_tar                   1  -0.00000712      0.00043565     -0.02    0.9870
+int                        1   0.00001436      0.00054686      0.03    0.9791
+avg_tar                    1      0.01816         0.00223      8.13    <.0001
+ln_init_q_skilla           1      0.00612      0.00093295      6.56    <.0001
+ln_init_q_unskilla         1     -0.00640         0.00116     -5.52    <.0001
+init                       1      0.01054         0.00321      3.29    0.0015
+inv                        1      0.01501         0.00210      7.16    <.0001
+human_cap                  1     -0.00450         0.00119     -3.79    0.0003
+dum80_83                   B     -0.02242         0.00391     -5.73    <.0001
+dum85_87                   1      0.10534         0.00798     13.20    <.0001
+e_africa                   B      0.04116         0.00360     11.42    <.0001
+e_asia                     1     -0.02072         0.00343     -6.04    <.0001
+e_europe                   B      0.03900         0.00404      9.65    <.0001
+lat_america                1     -0.06869         0.00910     -7.55    <.0001
+n_afr_me                   B      0.02549         0.00354      7.19    <.0001
+s_c_africa                 B      0.03183         0.00413      7.70    <.0001
+s_e_asia                   B      0.03705         0.00418      8.87    <.0001
+s_w_asia                   B      0.04053         0.00491      8.25    <.0001
+w_africa                   0            0               .         .         .
+
+                             Sample Data Contents                           12
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+
+                             Descriptive Statistics                              
+
+Variable                   Sum      Mean  Uncorrected SS  Variance  Std Deviation
+------------------  ----------  --------  --------------  --------  -------------
+diff                 -32.66887  -0.32669       128.42343   1.18940        1.09060
+ind_1                  0.00000   0.00000         0.00000   0.00000        0.00000
+ind_2                  0.00000   0.00000         0.00000   0.00000        0.00000
+ind_3                  0.00000   0.00000         0.00000   0.00000        0.00000
+ind_4                 25.00000   0.25000        25.00000   0.18939        0.43519
+ind_5                  0.00000   0.00000         0.00000   0.00000        0.00000
+ind_6                 25.00000   0.25000        25.00000   0.18939        0.43519
+ind_7                  0.00000   0.00000         0.00000   0.00000        0.00000
+ind_8                  0.00000   0.00000         0.00000   0.00000        0.00000
+ind_9                  0.00000   0.00000         0.00000   0.00000        0.00000
+ind_10                 0.00000   0.00000         0.00000   0.00000        0.00000
+ind_11                 0.00000   0.00000         0.00000   0.00000        0.00000
+ind_12                 0.00000   0.00000         0.00000   0.00000        0.00000
+ind_13                25.00000   0.25000        25.00000   0.18939        0.43519
+ind_14                25.00000   0.25000        25.00000   0.18939        0.43519
+ind_15                 0.00000   0.00000         0.00000   0.00000        0.00000
+ind_16                 0.00000   0.00000         0.00000   0.00000        0.00000
+ind_17                 0.00000   0.00000         0.00000   0.00000        0.00000
+ind_18                 0.00000   0.00000         0.00000   0.00000        0.00000
+avg_tar             -219.63788  -2.19638       833.98591   3.55129        1.88449
+ln_init_q_skilla    2207.21822  22.07218     49449.77015   7.39038        2.71852
+ln_init_q_unskilla  2330.26136  23.30261     54559.24732   2.60674        1.61454
+init                 859.76877   8.59769      7494.12613   1.03134        1.01555
+inv                  291.11160   2.91112       887.95218   0.40902        0.63954
+human_cap           -221.03174  -2.21032       656.13504   1.69278        1.30107
+dum80_83              48.00000   0.48000        48.00000   0.25212        0.50212
+dum85_87              12.00000   0.12000        12.00000   0.10667        0.32660
+e_africa              12.00000   0.12000        12.00000   0.10667        0.32660
+e_asia                 8.00000   0.08000         8.00000   0.07434        0.27266
+e_europe               4.00000   0.04000         4.00000   0.03879        0.19695
+lat_america            8.00000   0.08000         8.00000   0.07434        0.27266
+n_afr_me               8.00000   0.08000         8.00000   0.07434        0.27266
+s_c_africa             4.00000   0.04000         4.00000   0.03879        0.19695
+s_e_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+s_w_asia               8.00000   0.08000         8.00000   0.07434        0.27266
+w_africa               4.00000   0.04000         4.00000   0.03879        0.19695
+growth                 2.32367   0.02324         0.08027   0.00027        0.01629
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read       100
+                    Number of Observations Used       100
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                  20   0.02497     0.00125     75.57    <.0001
+     Error                  79   0.00131  0.00001652                    
+     Corrected Total        99   0.02628                                
+
+          Root MSE             0.00407    R-Square            0.9503
+          Dependent Mean       0.02324    Adj R-Sq            0.9377
+          Coeff Var           17.49407
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+ind_1 = 0                                                                                                                                                                              
+ind_2 = 0                                                                                                                                                                              
+ind_3 = 0                                                                                                                                                                              
+ind_5 = 0                                                                                                                                                                              
+ind_7 = 0                                                                                                                                                                              
+ind_8 = 0                                                                                                                                                                              
+ind_9 = 0                                                                                                                                                                              
+ind_10 = 0                                                                                                                                                                             
+ind_11 = 0                                                                                                                                                                             
+ind_12 = 0                                                                                                                                                                             
+ind_14 = Intercept - ind_4 - ind_6 - ind_13                                                                                                                                            
+ind_15 = 0                                                                                                                                                                             
+ind_16 = 0                                                                                                                                                                             
+ind_17 = 0                                                                                                                                                                             
+ind_18 = 0                                                                                                                                                                             
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                             
+
+Variable                  DF     Estimate  Standard Error   t Value  Pr > |t|
+------------------  --------  -----------  --------------  --------  --------
+Intercept                  B     -0.09486         0.03919     -2.42    0.0178
+diff                       1     -0.00161      0.00080684     -2.00    0.0490
+ind_1                      0            0               .         .         .
+ind_2                      0            0               .         .         .
+ind_3                      0            0               .         .         .
+ind_4                      B  -1.2679E-17         0.00115     -0.00    1.0000
+ind_5                      0            0               .         .         .
+ind_6                      B  -5.4271E-17         0.00115     -0.00    1.0000
+ind_7                      0            0               .         .         .
+ind_8                      0            0               .         .         .
+ind_9                      0            0               .         .         .
+ind_10                     0            0               .         .         .
+ind_11                     0            0               .         .         .
+ind_12                     0            0               .         .         .
+ind_13                     B  -1.1961E-17         0.00115     -0.00    1.0000
+ind_14                     0            0               .         .         .
+ind_15                     0            0               .         .         .
+ind_16                     0            0               .         .         .
+ind_17                     0            0               .         .         .
+ind_18                     0            0               .         .         .
+avg_tar                    1      0.00876      0.00076997     11.37    <.0001
+ln_init_q_skilla           1      0.00673         0.00103      6.53    <.0001
+ln_init_q_unskilla         1     -0.00730         0.00128     -5.72    <.0001
+init                       1      0.01154         0.00357      3.23    0.0018
+inv                        1      0.01261         0.00226      5.58    <.0001
+human_cap                  1     -0.00448         0.00133     -3.38    0.0011
+dum80_83                   B     -0.02360         0.00436     -5.42    <.0001
+dum85_87                   1      0.08736         0.00767     11.39    <.0001
+e_africa                   B      0.04760         0.00368     12.92    <.0001
+e_asia                     1     -0.01443         0.00348     -4.14    <.0001
+e_europe                   B      0.04425         0.00432     10.25    <.0001
+lat_america                1     -0.05301         0.00936     -5.66    <.0001
+n_afr_me                   B      0.02884         0.00387      7.46    <.0001
+s_c_africa                 B      0.03552         0.00452      7.85    <.0001
+s_e_asia                   B      0.04569         0.00413     11.07    <.0001
+s_w_asia                   B      0.04736         0.00521      9.09    <.0001
+w_africa                   0            0               .         .         .
+
+                             Sample Data Contents                           13
+                                       09:22 Wednesday, December 2, 2026
+
+                              The REG Procedure
+                                Model: MODEL1                                 
+                          Dependent Variable: growth                          
+
+                    Number of Observations Read       100
+                    Number of Observations Used       100
+
+                            Analysis of Variance                        
+
+                                 Sum of      Mean
+     Source                 DF   Squares      Square   F Value    Pr > F
+     ---------------  --------  --------  ----------  --------  --------
+     Model                  17   0.02436     0.00143     61.15    <.0001
+     Error                  82   0.00192  0.00002343                    
+     Corrected Total        99   0.02628                                
+
+          Root MSE             0.00484    R-Square            0.9269
+          Dependent Mean       0.02324    Adj R-Sq            0.9117
+          Coeff Var           20.83220
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia                                                                                                
+
+                             Parameter Estimates                             
+
+Variable                  DF     Estimate  Standard Error   t Value  Pr > |t|
+------------------  --------  -----------  --------------  --------  --------
+Intercept                  1     -0.12649         0.04650     -2.72    0.0080
+init_tarhigh               1  -0.00079733         0.00105     -0.76    0.4498
+init_tarlow                1      0.00697      0.00088394      7.89    <.0001
+ln_init_q_skilla           1      0.00604         0.00124      4.87    <.0001
+ln_init_q_unskilla         1     -0.00671         0.00154     -4.35    <.0001
+init                       1      0.01556         0.00418      3.72    0.0004
+inv                        1      0.00933         0.00263      3.55    0.0006
+human_cap                  1     -0.00533         0.00157     -3.39    0.0011
+dum80_83                   B     -0.01984         0.00519     -3.83    0.0003
+dum85_87                   1      0.05911         0.00744      7.94    <.0001
+e_africa                   B      0.05087         0.00452     11.25    <.0001
+e_asia                     1     -0.00543         0.00381     -1.42    0.1581
+e_europe                   B      0.04651         0.00523      8.89    <.0001
+lat_america                1     -0.02325         0.00955     -2.43    0.0171
+n_afr_me                   B      0.03057         0.00464      6.59    <.0001
+s_c_africa                 B      0.03455         0.00548      6.31    <.0001
+s_e_asia                   B      0.05177         0.00501     10.34    <.0001
+s_w_asia                   B      0.05506         0.00609      9.04    <.0001
+w_africa                   0            0               .         .         .
+

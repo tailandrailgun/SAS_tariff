@@ -1,0 +1,708 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* skip the diagnostic plot panels PROC REG draws by default; the listing is what is compared */
+5          ods graphics off;
+NOTE: ODS Graphics is OFF.
+6
+7          /* sample rows (25 countries x 4 industries) from nunntrefler.sas7bdat, written to the Project2 library */
+8          libname project2 ".";
+NOTE: Library PROJECT2 assigned path=..
+9
+10         data project2.nunntrefler;
+11           length wbcode $ 3 industry $ 6;
+12           input wbcode $ industry $ growth avg_tar init_tar init inv human_cap dum80_83 dum85_87 e_africa e_asia e_europe lat_america n_afr_me s_c_africa s_e_asia s_w_asia w_africa ln_init_q_skilla ln_init_q_unskilla diffa tskilla tnoskilla;
+13           datalines;
+114        ;
+115        run;
+NOTE: DATA PROJECT2.NUNNTREFLER
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set PROJECT2.NUNNTREFLER has 100 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+116
+117        options linesize=78;
+NOTE: Option LINESIZE changed to 78.
+118
+119        libname Project2 ".";
+NOTE: Library PROJECT2 assigned path=..
+120        * Version 1: Dependent variable is 'growth';
+121        * Version 2: Dependent variable is 'prod_growth';
+122        * Create temporary data set*;
+123
+124        data TRE1;
+125          set Project2.nunntrefler;
+126          run;
+NOTE: DATA WORK.TRE1
+
+
+NOTE: There were 100 observations read from the data set PROJECT2.NUNNTREFLER.
+NOTE: The data set WORK.TRE1 has 100 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+127
+128        * Generate summary of the data*;
+129
+130        proc contents data=Project2.nunntrefler;
+131          title 'Sample Data Contents';
+132          run;
+NOTE: PROC CONTENTS data=PROJECT2.NUNNTREFLER
+
+133
+134        ***************************************************;
+135        *******              Table 2                *******;
+136        ***************************************************;
+137
+138        proc means data=Project2.nunntrefler noprint;
+139         by wbcode;
+140         output out= cty
+141         mean (growth avg_tar diffa tskilla tnoskilla
+142           ln_init_q_skilla ln_init_q_unskilla
+143           init inv human_cap
+144           e_africa e_asia e_europe lat_america
+145           n_afr_me s_c_africa s_e_asia s_w_asia w_africa
+146           dum80_83 dum85_87)=
+147
+148           growth avg_tar diffa tskilla tnoskilla
+149           ln_init_q_skilla ln_init_q_unskilla
+150           init inv human_cap
+151           e_africa e_asia e_europe lat_america
+152           n_afr_me s_c_africa s_e_asia s_w_asia w_africa
+153           dum80_83 dum85_87;
+154            run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.CTY has 25 observations and 24 variables.
+NOTE: PROC MEANS statement used.
+155
+156           data cty;
+157            set cty;
+158        	drop _type_ _freq_;
+159        	run;
+NOTE: DATA WORK.CTY
+
+
+NOTE: There were 25 observations read from the data set WORK.CTY.
+NOTE: The data set WORK.CTY has 25 observations and 22 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+160
+161          *Table 2, column 1;
+162
+163          proc reg data =cty;
+164          model growth =avg_tar init inv human_cap dum80_83 dum85_87;
+165          run;
+166
+167          *Table 2 column 2;
+168
+169          proc reg data =cty;
+NOTE: PROC REG data=WORK.CTY
+
+NOTE: PROC REG: processed 1 job(s) in batch
+170          model growth =avg_tar init inv human_cap dum80_83 dum85_87
+171            e_africa e_asia e_europe lat_america
+172            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+173          run;
+174
+175         *From Table 3, cut off = 248 (248 220 246 150 247 245 243 110 241 are low-skilled);
+176
+177        ***************************************************;
+178        *********         Table 4-Version 1      **********;
+179        ***************************************************;
+180
+181         data high low;
+NOTE: PROC REG data=WORK.CTY
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+182             set Project2.nunntrefler;
+183             if industry=241 or industry=110 or industry=243 or industry=245 or industry=247 or industry=150 or industry=246
+184             or industry= 220 or industry=248 then output low;
+185             else output high;
+186             run;
+NOTE: DATA WORK.HIGH WORK.LOW
+
+NOTE: Multi-output DATA step splits stream into: high low
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      183:9   183:25   183:41   183:57   183:73   183:89   183:105   184:9   184:26
+
+NOTE: There were 100 observations read from the data set PROJECT2.NUNNTREFLER.
+NOTE: The data set WORK.HIGH has 50 observations and 24 variables.
+NOTE: The data set WORK.LOW has 50 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+187
+188        proc sort data=low;
+189        	by wbcode;
+190        	run;
+NOTE: PROC SORT data=WORK.LOW
+
+NOTE: There were 50 observations read from the data set WORK.LOW.
+NOTE: The data set WORK.LOW has 50 observations and 24 variables.
+NOTE: PROC SORT statement used.
+191
+192        proc sort data=high;
+193        	by wbcode;
+194        	run;
+NOTE: PROC SORT data=WORK.HIGH
+
+NOTE: There were 50 observations read from the data set WORK.HIGH.
+NOTE: The data set WORK.HIGH has 50 observations and 24 variables.
+NOTE: PROC SORT statement used.
+195
+196        proc means data=low noprint;
+197         by wbcode;
+198         output out=avg_low mean(init_tar)=init_tarlow;
+199         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.AVG_LOW has 25 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+200
+201        proc means data=high noprint;
+202         by wbcode;
+203         output out=avg_high mean(init_tar)=init_tarhigh;
+204         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.AVG_HIGH has 25 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+205
+206        *Merge constructed means to country dataset;
+207        data cty1;
+208          merge cty avg_low avg_high;
+209          by wbcode;
+210          drop _type_ _freq_;
+211          run;
+NOTE: DATA WORK.CTY1
+
+
+NOTE: There were 25 observations read from the data set WORK.CTY.
+NOTE: There were 25 observations read from the data set WORK.AVG_LOW.
+NOTE: There were 25 observations read from the data set WORK.AVG_HIGH.
+NOTE: The data set WORK.CTY1 has 25 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+212
+213        *Construct a 'difference' variable for difference between init_tarhigh & init_tarlow;
+214        data cty1;
+215          set cty1;
+216          diff= init_tarhigh - init_tarlow;
+217          run;
+NOTE: DATA WORK.CTY1
+
+
+NOTE: There were 25 observations read from the data set WORK.CTY1.
+NOTE: The data set WORK.CTY1 has 25 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+218
+219        *Table 4 column 2;
+220        proc reg data=cty1 simple;
+221        model growth = diff
+222            			avg_tar ln_init_q_skilla ln_init_q_unskilla
+223            			init inv human_cap dum80_83 dum85_87
+224           				e_africa e_asia e_europe lat_america
+225            			n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+226            run;
+227
+228        *Table 4 column 3;
+229        proc reg data=cty1;
+NOTE: PROC REG data=WORK.CTY1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+230         model growth = init_tarhigh init_tarlow
+231        				ln_init_q_skilla ln_init_q_unskilla
+232            			init inv human_cap dum80_83 dum85_87 e_africa e_asia e_europe lat_america
+233            			n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+234           run;
+235
+236        ***************************************************;
+237        *********         Table 5                **********;
+238        ***************************************************;
+239        * Compute means for the base dataset;
+240        proc means data=Project2.nunntrefler noprint;
+NOTE: PROC REG data=WORK.CTY1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+241         output out= Means
+242         mean (growth avg_tar init inv human_cap
+243              e_africa e_asia e_europe lat_america
+244              n_afr_me s_c_africa s_e_asia s_w_asia w_africa
+245              dum80_83 dum85_87
+246              ln_init_q_skilla ln_init_q_unskilla)=
+247           growth avg_tar init inv human_cap
+248           e_africa e_asia e_europe lat_america
+249           n_afr_me s_c_africa s_e_asia s_w_asia w_africa
+250           dum80_83 dum85_87
+251           ln_init_q_skilla ln_init_q_unskilla;
+252           run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.MEANS has 1 observations and 20 variables.
+NOTE: PROC MEANS statement used.
+253
+254        * Repeat procedures used in replicating Table 4 (Version 1);
+255        data high low;
+256        set Project2.Nunntrefler;
+257        if industry=241 or industry=110 or industry=243 or industry=245 or industry=247 or industry=150 or industry=246
+258             or industry= 220 or industry=248 then output low;
+259             else output high;
+260        run;
+NOTE: DATA WORK.HIGH WORK.LOW
+
+NOTE: Multi-output DATA step splits stream into: high low
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      257:4   257:20   257:36   257:52   257:68   257:84   257:100   258:9   258:26
+
+NOTE: There were 100 observations read from the data set PROJECT2.NUNNTREFLER.
+NOTE: The data set WORK.HIGH has 50 observations and 24 variables.
+NOTE: The data set WORK.LOW has 50 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+261
+262        proc sort data=low;
+263        by wbcode;
+264        run;
+NOTE: PROC SORT data=WORK.LOW
+
+NOTE: There were 50 observations read from the data set WORK.LOW.
+NOTE: The data set WORK.LOW has 50 observations and 24 variables.
+NOTE: PROC SORT statement used.
+265
+266        proc sort data=high;
+267        by wbcode;
+268        run;
+NOTE: PROC SORT data=WORK.HIGH
+
+NOTE: There were 50 observations read from the data set WORK.HIGH.
+NOTE: The data set WORK.HIGH has 50 observations and 24 variables.
+NOTE: PROC SORT statement used.
+269
+270        * Take average tariff by country for low and high;
+271        proc means data=low noprint;
+272         by wbcode;
+273         output out=avg_low mean(init_tar)=init_tarlow;
+274         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.AVG_LOW has 25 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+275
+276        proc means data=high noprint;
+277         by wbcode;
+278         output out=avg_high mean(init_tar)=init_tarhigh;
+279         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.AVG_HIGH has 25 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+280
+281        data cty1;
+282          if _N_=1 then set Means;
+283          set cty1;
+284          drop _type_ _freq_;
+285          run;
+NOTE: DATA WORK.CTY1
+
+
+NOTE: There were 25 observations read from the data set WORK.CTY1.
+NOTE: There were 1 observations read from the data set WORK.MEANS.
+NOTE: The data set WORK.CTY1 has 25 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+286
+287        data cty1;
+288          merge avg_low avg_high;
+289          by wbcode;
+290          drop _type_ _freq_;
+291          run;
+NOTE: DATA WORK.CTY1
+
+
+NOTE: There were 25 observations read from the data set WORK.AVG_LOW.
+NOTE: There were 25 observations read from the data set WORK.AVG_HIGH.
+NOTE: The data set WORK.CTY1 has 25 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+292
+293        data cty1;
+294          set cty1;
+295          diff= init_tarhigh - init_tarlow;
+296          run;
+NOTE: DATA WORK.CTY1
+
+
+NOTE: There were 25 observations read from the data set WORK.CTY1.
+NOTE: The data set WORK.CTY1 has 25 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+297
+298        * Sort and merge 'diff' to dataset;
+299        data temp;
+300        set Project2.nunntrefler;
+301        run;
+NOTE: DATA WORK.TEMP
+
+
+NOTE: There were 100 observations read from the data set PROJECT2.NUNNTREFLER.
+NOTE: The data set WORK.TEMP has 100 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+302
+303        proc sort data=temp;
+304        by wbcode;
+305        run;
+NOTE: PROC SORT data=WORK.TEMP
+
+NOTE: There were 100 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 100 observations and 24 variables.
+NOTE: PROC SORT statement used.
+306
+307        data temp1;
+308        merge temp cty1;
+309        by wbcode;
+310        run;
+NOTE: DATA WORK.TEMP1
+
+
+NOTE: There were 100 observations read from the data set WORK.TEMP.
+NOTE: There were 25 observations read from the data set WORK.CTY1.
+NOTE: The data set WORK.TEMP1 has 100 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+311
+312        * Table 5, column 2;
+313        proc reg data=temp1 simple;
+314        model growth = diff ln_init_q_skilla ln_init_q_unskilla
+315            init avg_tar inv human_cap dum80_83 dum85_87
+316            e_africa e_asia e_europe lat_america
+317            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+318        run;
+319
+320        * Table 5, column 3;
+321        proc reg data=temp1 simple;
+NOTE: PROC REG data=WORK.TEMP1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+322        model growth = init_tarhigh init_tarlow
+323            ln_init_q_skilla ln_init_q_unskilla
+324            init avg_tar
+325            inv human_cap dum80_83 dum85_87
+326            e_africa e_asia e_europe lat_america
+327            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+328        run;
+329
+330
+331        ***************************************************;
+332        *********         Table 6                **********;
+333        ***************************************************;
+334
+335        data temp2;
+NOTE: PROC REG data=WORK.TEMP1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+336            set temp1;
+337
+338        if industry='110' then SL=0.116;
+339        if industry='140' then SL=0.593;
+340        if industry='150' then SL=0.184;
+341        if industry='211' then SL=0.718;
+342        if industry='213' then SL=0.731;
+343        if industry='220' then SL=0.266;
+344        if industry='231' then SL=0.414;
+345        if industry='232' then SL=0.617;
+346        if industry='233' then SL=0.466;
+347        if industry='241' then SL=0.079;
+348        if industry='242' then SL=0.462;
+349        if industry='243' then SL=0.128;
+350        if industry='244' then SL=0.397;
+351        if industry='245' then SL=0.132;
+352        if industry='246' then SL=0.201;
+353        if industry='247' then SL=0.154;
+354        if industry='248' then SL=0.315;
+355        if industry='249' then SL=0.797;
+356
+357            int=SL*init_tar;
+358            run;
+NOTE: DATA WORK.TEMP2
+
+
+NOTE: There were 100 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.TEMP2 has 100 observations and 29 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+359
+360        *Table 6, column 3;
+361        proc reg data=temp2 simple;
+362         model growth = diff init_tar
+363            ln_init_q_skilla ln_init_q_unskilla
+364            init avg_tar
+365            inv human_cap dum80_83 dum85_87
+366            e_africa e_asia e_europe lat_america
+367            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+368            run;
+369
+370        *Table 6, column 4;
+371        proc reg data=temp2 simple;
+NOTE: PROC REG data=WORK.TEMP2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+372         model growth = diff init_tar int
+373            ln_init_q_skilla ln_init_q_unskilla
+374            init avg_tar
+375            inv human_cap dum80_83 dum85_87
+376            e_africa e_asia e_europe lat_america
+377            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+378            run;
+379
+380        *Table 6, column 5;
+381        proc reg data=temp2 simple;
+NOTE: PROC REG data=WORK.TEMP2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+382         model growth = init_tarhigh init_tarlow init_tar
+383            ln_init_q_skilla ln_init_q_unskilla
+384            init avg_tar
+385            inv human_cap dum80_83 dum85_87
+386            e_africa e_asia e_europe lat_america
+387            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+388            run;
+389
+390        *Table 6, column 6;
+391        proc reg data=temp2;
+NOTE: PROC REG data=WORK.TEMP2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+392         model growth = init_tarhigh init_tarlow init_tar int
+393             avg_tar ln_init_q_skilla ln_init_q_unskilla
+394            init inv human_cap dum80_83 dum85_87
+395            e_africa e_asia e_europe lat_america
+396            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+397           run;
+398
+399        ***************************************************;
+400        *********         Table 4-Version 2      **********;
+401        ***************************************************;
+402         data high low;
+NOTE: PROC REG data=WORK.TEMP2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+403             set Project2.nunntrefler;
+404             if industry=241 or industry=110 or industry=243 or industry=245 or industry=247 or industry=150 or industry=246
+405             or industry= 220 or industry=248 then output low;
+406             else output high;
+407             run;
+NOTE: DATA WORK.HIGH WORK.LOW
+
+NOTE: Multi-output DATA step splits stream into: high low
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      404:9   404:25   404:41   404:57   404:73   404:89   404:105   405:9   405:26
+
+NOTE: There were 100 observations read from the data set PROJECT2.NUNNTREFLER.
+NOTE: The data set WORK.HIGH has 50 observations and 24 variables.
+NOTE: The data set WORK.LOW has 50 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+408
+409        proc sort data=low;
+410        	by wbcode;
+411        	run;
+NOTE: PROC SORT data=WORK.LOW
+
+NOTE: There were 50 observations read from the data set WORK.LOW.
+NOTE: The data set WORK.LOW has 50 observations and 24 variables.
+NOTE: PROC SORT statement used.
+412
+413        proc sort data=high;
+414        	by wbcode;
+415        	run;
+NOTE: PROC SORT data=WORK.HIGH
+
+NOTE: There were 50 observations read from the data set WORK.HIGH.
+NOTE: The data set WORK.HIGH has 50 observations and 24 variables.
+NOTE: PROC SORT statement used.
+416
+417        proc means data=low noprint;
+418         by wbcode;
+419         output out=avg_low mean(init_tar)=init_tarlow;
+420         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.AVG_LOW has 25 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+421
+422        proc means data=high noprint;
+423         by wbcode;
+424         output out=avg_high mean(init_tar)=init_tarhigh;
+425         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.AVG_HIGH has 25 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+426
+427        data cty2;
+428          merge cty avg_low avg_high;
+429          by wbcode;
+430          drop _type_ _freq_;
+431          run;
+NOTE: DATA WORK.CTY2
+
+
+NOTE: There were 25 observations read from the data set WORK.CTY.
+NOTE: There were 25 observations read from the data set WORK.AVG_LOW.
+NOTE: There were 25 observations read from the data set WORK.AVG_HIGH.
+NOTE: The data set WORK.CTY2 has 25 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+432
+433        data cty3;
+434          set cty2;
+435          diff= init_tarhigh -  init_tarlow;
+436          run;
+NOTE: DATA WORK.CTY3
+
+
+NOTE: There were 25 observations read from the data set WORK.CTY2.
+NOTE: The data set WORK.CTY3 has 25 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+437
+438          data temp;
+439            set Project2.nunntrefler;
+440            run;
+NOTE: DATA WORK.TEMP
+
+
+NOTE: There were 100 observations read from the data set PROJECT2.NUNNTREFLER.
+NOTE: The data set WORK.TEMP has 100 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+441
+442          proc sort data=temp;
+443            by wbcode;
+444            run;
+NOTE: PROC SORT data=WORK.TEMP
+
+NOTE: There were 100 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 100 observations and 24 variables.
+NOTE: PROC SORT statement used.
+445
+446          data temp1;
+447            merge temp cty3;
+448        	by wbcode;
+449            run;
+NOTE: DATA WORK.TEMP1
+
+
+NOTE: There were 100 observations read from the data set WORK.TEMP.
+NOTE: There were 25 observations read from the data set WORK.CTY3.
+NOTE: The data set WORK.TEMP1 has 100 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+450
+451        *add dummies;
+452
+453        data temp1;
+454          set temp1;
+455          if industry=241 then ind_1=1; else ind_1=0;
+456          if industry=110 then ind_2=1; else ind_2=0;
+457          if industry=243 then ind_3=1; else ind_3=0;
+458          if industry=245 then ind_4=1; else ind_4=0;
+459          if industry=247 then ind_5=1; else ind_5=0;
+460          if industry=150 then ind_6=1; else ind_6=0;
+461          if industry=246 then ind_7=1; else ind_7=0;
+462          if industry=220 then ind_8=1; else ind_8=0;
+463          if industry=248 then ind_9=1; else ind_9=0;
+464          if industry=244 then ind_10=1; else ind_10=0;
+465          if industry=231 then ind_11=1; else ind_11=0;
+466          if industry=242 then ind_12=1; else ind_12=0;
+467          if industry=233 then ind_13=1; else ind_13=0;
+468          if industry=140 then ind_14=1; else ind_14=0;
+469          if industry=232 then ind_15=1; else ind_15=0;
+470          if industry=211 then ind_16=1; else ind_16=0;
+471          if industry=213 then ind_17=1; else ind_17=0;
+472          if industry=249 then ind_18=1; else ind_18=0;
+473          run;
+NOTE: DATA WORK.TEMP1
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      455:6   456:6   457:6   458:6   459:6   460:6   461:6   462:6   463:6   464:6   465:6   466:6   467:6   468:6   469:6   470:6   471:6   472:6
+
+NOTE: There were 100 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.TEMP1 has 100 observations and 45 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+474
+475        *Table 4 (Version 2), column 2;
+476        proc reg data=temp1 simple;
+477         model growth = diff ind_1-ind_18
+478            avg_tar ln_init_q_skilla ln_init_q_unskilla
+479            init inv human_cap dum80_83 dum85_87
+480            e_africa e_asia e_europe lat_america
+481            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+482            run;
+483
+484        *Table 4 (Version 2), column 3;
+485        proc reg data=temp1;
+NOTE: PROC REG data=WORK.TEMP1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   ind_1 = 0
+NOTE:   ind_2 = 0
+NOTE:   ind_3 = 0
+NOTE:   ind_5 = 0
+NOTE:   ind_7 = 0
+NOTE:   ind_8 = 0
+NOTE:   ind_9 = 0
+NOTE:   ind_10 = 0
+NOTE:   ind_11 = 0
+NOTE:   ind_12 = 0
+NOTE:   ind_14 = Intercept - ind_4 - ind_6 - ind_13
+NOTE:   ind_15 = 0
+NOTE:   ind_16 = 0
+NOTE:   ind_17 = 0
+NOTE:   ind_18 = 0
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia
+486         model growth = init_tarhigh init_tarlow ln_init_q_skilla ln_init_q_unskilla
+487            init inv human_cap dum80_83 dum85_87 e_africa e_asia e_europe lat_america
+488            n_afr_me s_c_africa s_e_asia s_w_asia w_africa;
+489           run;
+490
+NOTE: PROC REG data=WORK.TEMP1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   w_africa = dum80_83 - e_africa - e_europe - n_afr_me - s_c_africa - s_e_asia - s_w_asia

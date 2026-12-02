@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_project2_tariff_growth",
+  "source_file": "Project2.sas",
+  "source_blob_sha": "49778828a4303f2e4a068fe5047198cc4a3284ba",
+  "source_commit": "77c71f13226f50fc71ea78183b4e738c5b796dfd",
+  "notes": "Project2.sas run in full; only the libname path was rewritten to '.'; autoexec writes a 100-row sample (25 countries x 4 industries) of nunntrefler.sas7bdat as Project2.nunntrefler and turns ODS graphics off."
+}

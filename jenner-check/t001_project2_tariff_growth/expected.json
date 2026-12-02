@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02",
+  "_captured_run_id": "r_2a9597fe52df41ecb42bbd85f622d712",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PROJECT2.NUNNTREFLER has 100 observations and 24 variables.",
+    "NOTE: The data set WORK.TRE1 has 100 observations and 24 variables.",
+    "NOTE: The data set WORK.HIGH has 50 observations and 24 variables.",
+    "NOTE: The data set WORK.TEMP has 100 observations and 24 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
